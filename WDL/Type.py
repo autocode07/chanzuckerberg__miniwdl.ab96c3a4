@@ -434,9 +434,6 @@ class Object(Base):
             # unwieldy error messages
             if set(self.members.keys()) != set(rhs_members.keys()):
                 return False
-            for k in self.members.keys():
-                if not self.members[k].coerces(rhs_members[k], check_quant):
-                    return False
             return True
         if isinstance(rhs, Any):
             return self._check_optional(rhs, check_quant)
