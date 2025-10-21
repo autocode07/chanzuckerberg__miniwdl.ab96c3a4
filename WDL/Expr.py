@@ -65,11 +65,6 @@ class Base(SourceNode, ABC):
         # Failure of this assertion indicates multiple invocations of
         # infer_type
         assert self._type is None
-        # recursive descent into child expressions
-        with Error.multi_context() as errors:
-            for child in self.children:
-                assert isinstance(child, Base)
-                errors.try1(lambda: child.infer_type(type_env, stdlib, check_quant))
         # invoke derived-class logic. we pass check_quant and stdlib hackily
         # through instance variables since only some subclasses use them.
         self._check_quant = check_quant
