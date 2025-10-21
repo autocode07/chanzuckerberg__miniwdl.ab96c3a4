@@ -318,9 +318,9 @@ class Array(Base):
         self.items = items
 
     @property
-    def children(self) -> Iterable[SourceNode]:
-        for it in self.items:
-            yield it
+    def children(self) ->Iterable[SourceNode]:
+        """TODO: Implement this function"""
+        pass
 
     def _infer_type(self, type_env: Env.Types) -> T.Base:
         if not self.items:

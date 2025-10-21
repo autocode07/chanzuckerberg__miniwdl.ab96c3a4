@@ -460,10 +460,8 @@ class _TypeTransformer(lark.Transformer):
 
 
 def _check_keyword(pos, name):
-    if name in _keywords:
-        raise Err.SyntaxError(
-            pos.filename, "(Ln {}, Col {}) unexpected keyword {}".format(pos.line, pos.column, name)
-        )
+    """TODO: Implement this function"""
+    pass
 
 
 class _DocTransformer(_ExprTransformer, _TypeTransformer):

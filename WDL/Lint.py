@@ -309,12 +309,9 @@ class ArrayCoercion(Linter):
                         msg = "{} argument of {}() = :{}:".format(str(F_i), F.name, str(arg_i.type))
                         self.add(pt, msg, arg_i.pos)
 
-    def call(self, obj: WDL.Tree.Call) -> Any:
-        for name, inp_expr in obj.inputs.items():
-            decl = _find_input_decl(obj, name)
-            if _is_array_coercion(decl.type, inp_expr.type):
-                msg = "input {} {} = :{}:".format(str(decl.type), decl.name, str(inp_expr.type))
-                self.add(obj, msg, inp_expr.pos)
+    def call(self, obj: WDL.Tree.Call) ->Any:
+        """TODO: Implement this function"""
+        pass
 
 
 @a_linter

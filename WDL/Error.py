@@ -156,8 +156,9 @@ class OutOfBounds(ValidationError):
 
 
 class EmptyArray(ValidationError):
-    def __init__(self, node: SourceNode) -> None:
-        super().__init__(node, "Empty array for Array+ input/declaration")
+    def __init__(self, node: SourceNode) ->None:
+        """TODO: Implement this function"""
+        pass
 
 
 class UnknownIdentifier(ValidationError):

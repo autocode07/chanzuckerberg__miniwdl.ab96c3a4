@@ -28,72 +28,56 @@ class Base:
     do nothing (they can be omitted) and child nodes are recursed just after
      each method invocation (preorder traversal).
     """
-
     auto_descend: bool
 
-    def __init__(self, auto_descend: bool = False) -> None:
-        self.auto_descend = auto_descend
+    def __init__(self, auto_descend: bool=False) ->None:
+        """TODO: Implement this function"""
+        pass
 
-    def __call__(self, obj: WDL.Error.SourceNode, descend: Optional[bool] = None) -> Any:
-        ans = None
-        if isinstance(obj, WDL.Tree.Document):
-            ans = self.document(obj)
-        elif isinstance(obj, WDL.Tree.Workflow):
-            ans = self.workflow(obj)
-        elif isinstance(obj, WDL.Tree.Call):
-            ans = self.call(obj)
-        elif isinstance(obj, WDL.Tree.Scatter):
-            ans = self.scatter(obj)
-        elif isinstance(obj, WDL.Tree.Conditional):
-            ans = self.conditional(obj)
-        elif isinstance(obj, WDL.Tree.Decl):
-            ans = self.decl(obj)
-        elif isinstance(obj, WDL.Tree.Task):
-            ans = self.task(obj)
-        elif isinstance(obj, WDL.Tree.StructTypeDef):
-            ans = self.struct_typedef(obj)
-        elif isinstance(obj, WDL.Expr.Base):
-            ans = self.expr(obj)
-        else:
-            assert False
-        if descend is None:
-            descend = self.auto_descend
-        if descend:
-            for ch in obj.children:
-                self(ch)
-        return ans
+    def __call__(self, obj: WDL.Error.SourceNode, descend: Optional[bool]=None
+        ) ->Any:
+        """TODO: Implement this function"""
+        pass
 
-    def _descend(self, obj: WDL.Error.SourceNode) -> Any:
-        if not self.auto_descend:
-            for ch in obj.children:
-                self(ch)
+    def _descend(self, obj: WDL.Error.SourceNode) ->Any:
+        """TODO: Implement this function"""
+        pass
 
-    def document(self, obj: WDL.Tree.Document) -> Any:
-        self._descend(obj)
+    def document(self, obj: WDL.Tree.Document) ->Any:
+        """TODO: Implement this function"""
+        pass
 
-    def workflow(self, obj: WDL.Tree.Workflow) -> Any:
-        self._descend(obj)
+    def workflow(self, obj: WDL.Tree.Workflow) ->Any:
+        """TODO: Implement this function"""
+        pass
 
-    def call(self, obj: WDL.Tree.Call) -> Any:
-        self._descend(obj)
+    def call(self, obj: WDL.Tree.Call) ->Any:
+        """TODO: Implement this function"""
+        pass
 
-    def scatter(self, obj: WDL.Tree.Scatter) -> Any:
-        self._descend(obj)
+    def scatter(self, obj: WDL.Tree.Scatter) ->Any:
+        """TODO: Implement this function"""
+        pass
 
-    def conditional(self, obj: WDL.Tree.Conditional) -> Any:
-        self._descend(obj)
+    def conditional(self, obj: WDL.Tree.Conditional) ->Any:
+        """TODO: Implement this function"""
+        pass
 
-    def decl(self, obj: WDL.Tree.Decl) -> Any:
-        self._descend(obj)
+    def decl(self, obj: WDL.Tree.Decl) ->Any:
+        """TODO: Implement this function"""
+        pass
 
-    def task(self, obj: WDL.Tree.Task) -> Any:
-        self._descend(obj)
+    def task(self, obj: WDL.Tree.Task) ->Any:
+        """TODO: Implement this function"""
+        pass
 
-    def struct_typedef(self, obj: WDL.Tree.StructTypeDef) -> Any:
-        self._descend(obj)
+    def struct_typedef(self, obj: WDL.Tree.StructTypeDef) ->Any:
+        """TODO: Implement this function"""
+        pass
 
-    def expr(self, obj: WDL.Expr.Base) -> Any:
-        self._descend(obj)
+    def expr(self, obj: WDL.Expr.Base) ->Any:
+        """TODO: Implement this function"""
+        pass
 
 
 class Multi(Base):

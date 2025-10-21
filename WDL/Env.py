@@ -120,9 +120,10 @@ def resolve_binding(tree: Tree, namespace: List[str], name: str) -> Binding:
     raise KeyError()
 
 
-def resolve(tree: Tree, namespace: List[str], name: str) -> Any:
+def resolve(tree: Tree, namespace: List[str], name: str) ->Any:
     """Resolve a name within an environment to its ``Binding.rhs``"""
-    return resolve_binding(tree, namespace, name).rhs
+    """TODO: Implement this function"""
+    pass
 
 
 def resolve_ctx(tree: Tree, namespace: List[str], name: str) -> Any:
@@ -210,17 +211,10 @@ def unbind(tree: Tree, namespace: List[str], name: str) -> Tree:
     )
 
 
-def subtract(lhs: Tree, rhs: Tree) -> Tree:
+def subtract(lhs: Tree, rhs: Tree) ->Tree:
     """
     Return a copy of ``lhs`` without any binding matching one in ``rhs`` (by
     name+namespace). Bindings in ``rhs`` but not ``lhs`` are ignored.
     """
-
-    def flt(namespace: List[str], binding: Binding):
-        try:
-            resolve(rhs, namespace, binding.name)
-            return False
-        except KeyError:
-            return True
-
-    return filter(lhs, flt)
+    """TODO: Implement this function"""
+    pass

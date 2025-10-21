@@ -909,7 +909,7 @@ Represents one imported document, with position of the import statement, import 
 """
 
 
-class Document(SourceNode):
+class Document():
     """
     Top-level document, with imports, tasks, and a workflow. Typically returned
     by :func:`~WDL.load` with imported sub-documents loaded, and everything
@@ -1076,14 +1076,9 @@ def _decls_and_calls(
                 yield gch
 
 
-def _resolve_calls(doc: Document) -> None:
-    # Resolve all calls in the workflow (descending into scatter & conditional
-    # sections)
-    if doc.workflow:
-        with Err.multi_context() as errors:
-            for c in _decls_and_calls(doc.workflow):
-                if isinstance(c, Call):
-                    errors.try1(lambda c=c: c.resolve(doc))
+def _resolve_calls(doc: Document) ->None:
+    """TODO: Implement this function"""
+    pass
 
 
 def _build_workflow_type_env(

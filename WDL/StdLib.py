@@ -131,26 +131,9 @@ class StaticFunction(EagerFunction):
         self.return_type = return_type
         self.F = F
 
-    def infer_type(self, expr: E.Apply) -> T.Base:
-        min_args = len(self.argument_types)
-        for ty in reversed(self.argument_types):
-            if ty.optional:
-                min_args = min_args - 1
-            else:
-                break
-        if len(expr.arguments) > len(self.argument_types) or len(expr.arguments) < min_args:
-            raise Error.WrongArity(expr, len(self.argument_types))
-        for i in range(len(expr.arguments)):
-            try:
-                expr.arguments[i].typecheck(self.argument_types[i])
-            except Error.StaticTypeMismatch:
-                raise Error.StaticTypeMismatch(
-                    expr.arguments[i],
-                    self.argument_types[i],
-                    expr.arguments[i].type,
-                    "for {} argument #{}".format(self.name, i + 1),
-                ) from None
-        return self.return_type
+    def infer_type(self, expr: E.Apply) ->T.Base:
+        """TODO: Implement this function"""
+        pass
 
     def _call_eager(self, expr: E.Apply, arguments: List[V.Base]) -> V.Base:
         argument_values = [arg.coerce(ty) for arg, ty in zip(arguments, self.argument_types)]
