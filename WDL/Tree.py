@@ -1077,13 +1077,13 @@ def _decls_and_calls(
 
 
 def _resolve_calls(doc: Document) -> None:
-    # Resolve all calls in the workflow (descending into scatter & conditional
-    # sections)
-    if doc.workflow:
-        with Err.multi_context() as errors:
-            for c in _decls_and_calls(doc.workflow):
-                if isinstance(c, Call):
-                    errors.try1(lambda c=c: c.resolve(doc))
+    """Resolve all calls in the workflow to their target tasks/workflows"""
+    if not doc.workflow:
+        return
+    
+    for element in _decls_and_calls(doc.workflow, exclude_outputs=False):
+        if isinstance(element, Call):
+            element.resolve(doc)
 
 
 def _build_workflow_type_env(
