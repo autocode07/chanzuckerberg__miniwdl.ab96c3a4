@@ -264,63 +264,11 @@ class Task(SourceNode):
         for _, ex in self.runtime.items():
             yield ex
 
-    def typecheck(
-        self, struct_typedefs: Optional[Env.StructTypeDefs] = None, check_quant: bool = True
-    ) -> None:
+    def typecheck(self, struct_typedefs: Optional[Env.StructTypeDefs] = None, check_quant: bool = True) -> None:
         struct_typedefs = struct_typedefs or []
-        # warm-up check: if input{} section exists then all postinput decls
-        # must be bound
-        if self.inputs is not None:
-            for decl in self.postinputs:
-                if not decl.expr:
-                    raise Err.StrayInputDeclaration(
-                        self,
-                        "unbound declaration {} {} outside task input{} section".format(
-                            str(decl.type), decl.name, "{}"
-                        ),
-                    )
-        # First collect a type environment for all the input & postinput
-        # declarations, so that we're prepared for possible forward-references
-        # in their right-hand side expressions.
-        type_env = []
-        for decl in (self.inputs or []) + self.postinputs:
-            type_env = decl.add_to_type_env(struct_typedefs, type_env)
-
-        with Err.multi_context() as errors:
-            # Pass through input & postinput declarations again, typecheck their
-            # right-hand side expressions against the type environment.
-            for decl in (self.inputs or []) + self.postinputs:
-                errors.try1(lambda: decl.typecheck(type_env, check_quant=check_quant))
-            # Typecheck the command (string)
-            errors.try1(
-                lambda: self.command.infer_type(type_env, check_quant=check_quant).typecheck(
-                    T.String()
-                )
-            )
-            # Typecheck runtime expressions
-            for _, runtime_expr in self.runtime.items():
-                errors.try1(
-                    lambda runtime_expr=runtime_expr: runtime_expr.infer_type(
-                        type_env, check_quant=check_quant
-                    ).typecheck(T.String())
-                )
-            # Add output declarations to type environment
-            for decl in self.outputs:
-                type_env2 = errors.try1(
-                    lambda decl=decl: decl.add_to_type_env(struct_typedefs, type_env)
-                )
-                if type_env2:
-                    type_env = type_env2
-            errors.maybe_raise()
-            # Typecheck the output expressions
-            for decl in self.outputs:
-                errors.try1(lambda: decl.typecheck(type_env, check_quant=check_quant))
-
-        # check for cyclic dependencies among decls
-        _detect_cycles(
-            # pyre-ignore
-            _dependency_matrix(ch for ch in self.children if isinstance(ch, Decl))
-        )
+        # Validate all member types by resolving any struct types they reference
+        for member_name, member_type in self.members.items():
+            _resolve_struct_typedefs(self.pos, member_type, struct_typedefs)
 
 
 # forward-declarations
